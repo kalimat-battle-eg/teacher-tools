@@ -29,7 +29,7 @@ h1{font-size:44px;margin:14px 0 4px;color:#14553f}.sub{font-size:19px;line-heigh
 var T={ar:{name:'سند',line:'أدوات المعلم لحصة الزوم: سبورة، ألعاب، مسابقات ومؤقت. بدون تحميل وبدون تسجيل.',feat:['سبورة تفاعلية','ألعاب','مسابقات','يعمل بدون إنترنت'],open:'افتح البرنامج',inst:'ثبّت سند على جهازك',hAnd:'للتثبيت على الهاتف أو الكمبيوتر: اضغط زر «ثبّت سند» أعلاه، أو من قائمة المتصفح اختر «تثبيت التطبيق».',hIos:'على الآيفون: اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة الرئيسية».',hDone:'سند مثبّت على جهازك. افتحه من الشاشة الرئيسية.'},
 en:{name:'Sanad',line:'Teacher tools for Zoom lessons: whiteboard, games, quizzes and a timer. No download, no sign-up.',feat:['Interactive whiteboard','Games','Quizzes','Works offline'],open:'Open the app',inst:'Install Sanad',hAnd:'To install on a phone or computer: tap "Install Sanad" above, or choose "Install app" from the browser menu.',hIos:'On iPhone: tap the Share button in Safari, then "Add to Home Screen".',hDone:'Sanad is installed. Open it from your home screen.'}};
 var lang='ar',dp=null;
-try{var s=JSON.parse(localStorage.getItem('lang.v1'));if(s==='ar'||s==='en')lang=s;else if(!/^ar/i.test(navigator.language||'ar'))lang='en'}catch(e){}
+try{var s=JSON.parse(localStorage.getItem('tt.lang.v1'));if(s==='ar'||s==='en')lang=s;else if(!/^ar/i.test(navigator.language||'ar'))lang='en'}catch(e){}
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function $(i){return document.getElementById(i)}
 function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -37,7 +37,7 @@ $('name').textContent=t.name;$('line').textContent=t.line;$('open').textContent=
 $('feat').innerHTML='';t.feat.forEach(function(f){var x=document.createElement('span');x.textContent=f;$('feat').appendChild(x)});
 $('hint').textContent=standalone?t.hDone:(ios?t.hIos:t.hAnd);$('inst').classList.toggle('hide',!dp);
 $('bar').className=lang==='ar'?'on':'';$('ben').className=lang==='en'?'on':''}
-[$('bar'),$('ben')].forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('lang.v1',JSON.stringify(lang))}catch(e){}render()}});
+[$('bar'),$('ben')].forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('tt.lang.v1',JSON.stringify(lang))}catch(e){}render()}});
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;render()});
 addEventListener('appinstalled',function(){dp=null;standalone=true;render()});
 $('inst').onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;render()})}};

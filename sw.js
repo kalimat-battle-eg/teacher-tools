@@ -1,9 +1,10 @@
-var C='sanad-v9';
-var FILES=['./','index.html','app.html','manifest.webmanifest','logo.svg','1-app.af0c996c.css','2-app.af0c996c.js','3-icon-192.png','4-icon-512.png','5-icon-maskable-512.png','6-apple-touch-icon.png'];
+var C='sanad-v10';
+var FILES=['./','index.html','app.html','manifest.webmanifest','logo.svg','1-app.bdc50ac8.css','2-app.bdc50ac8.js','3-icon-192.png','4-icon-512.png','5-icon-maskable-512.png','6-apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET')return;
+  if(/license\.json/.test(e.request.url)){e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(C).then(function(k){k.put('license.json',c)});return r}).catch(function(){return caches.match('license.json').then(function(h){return h||new Response('{}',{headers:{'content-type':'application/json'}})})}));return}
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(hit){
     if(hit)return hit;
     return fetch(e.request).then(function(r){return r}).catch(function(){

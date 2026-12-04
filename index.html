@@ -42,5 +42,15 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;rende
 addEventListener('appinstalled',function(){dp=null;standalone=true;render()});
 $('inst').onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;render()})}};
 render();
-if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})})}
+(function(){if(!('serviceWorker' in navigator))return;var had=!!navigator.serviceWorker.controller,shown=false;
+function lang(){try{return JSON.parse(localStorage.getItem('tt.lang.v1'))==='en'?'en':'ar'}catch(e){return 'ar'}}
+function bar(){if(shown||!had)return;shown=true;var en=lang()==='en',d=document.createElement('div');d.id='upd-bar';d.setAttribute('role','status');d.dir=en?'ltr':'rtl';
+d.style.cssText='position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:9999;background:#14553f;color:#fff;border-radius:999px;padding:6px 8px 6px 14px;font:600 14px system-ui,sans-serif;display:flex;gap:8px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35);max-width:94vw';
+var b=document.createElement('button');b.textContent=en?'Update':'تحديث';b.style.cssText='background:#fff;color:#14553f;border:0;border-radius:999px;padding:6px 14px;font:800 14px inherit;font-family:inherit;cursor:pointer;min-height:32px';
+b.onclick=function(){location.reload()};
+var x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label',en?'Dismiss':'إخفاء');x.style.cssText='background:transparent;color:#fff;border:0;font-size:20px;cursor:pointer;min-width:28px;min-height:32px';x.onclick=function(){d.remove()};
+var s=document.createElement('span');s.textContent=en?'A new version is ready':'في تحديث جديد';d.appendChild(s);d.appendChild(b);d.appendChild(x);document.body.appendChild(d)}
+navigator.serviceWorker.addEventListener('controllerchange',bar);
+addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(r){var chk=function(){if(navigator.onLine)r.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,600000);chk()}).catch(function(){})})})();
+
 </script></body></html>

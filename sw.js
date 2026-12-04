@@ -1,5 +1,5 @@
-var C='sanad-v14';
-var FILES=['./','index.html','app.html','manifest.webmanifest','logo.svg','1-app.1fa7793b.css','2-app.1fa7793b.js','3-icon-192.png','4-icon-512.png','5-icon-maskable-512.png','6-apple-touch-icon.png'];
+var C='sanad-v15';
+var FILES=['./','index.html','app.html','manifest.webmanifest','logo.svg','1-app.1fa7793b.css','3-app.e5a1c001.js','3-icon-192.png','4-icon-512.png','5-icon-maskable-512.png','6-apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){

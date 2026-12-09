@@ -2,12 +2,12 @@
 'use strict';
 var AR=(function(){try{return JSON.parse(localStorage.getItem('tt.lang.v1'))!=='en'}catch(e){return true}})();
 var X=AR?{lists:'قوائم الطلاب',cards:'بطاقات الوجهين',notes:'ملاحظاتي',lockT:'الأداة للمشتركين',lockB:'الأداة دي ضمن أدوات سند للمشتركين. اشتركي مرة واحدة وتفتح كل الأدوات على جهازك.',lockGo:'الاشتراك في سند',lockNo:'إغلاق',back:'▶ كل الأدوات',close:'إغلاق',
- nm:'اسم القائمة (مثال: الصف الثالث)',names:'اكتب الأسماء، كل اسم في سطر',save:'💾 احفظ القائمة',del:'حذف',load:'فتح',saved:'قوائمي المحفوظة',none:'لم تحفظ قوائم بعد.',
+ share:'في الزوم شاركي نافذة سند الأساسية بس. متشاركيش نافذة الملاحظات، ومتشاركيش الشاشة كلها.',nm:'اسم القائمة (مثال: الصف الثالث)',names:'اكتب الأسماء، كل اسم في سطر',save:'💾 احفظ القائمة',del:'حذف',load:'فتح',saved:'قوائمي المحفوظة',none:'لم تحفظ قوائم بعد.',
  toWheel:'🎡 أرسلها للعجلة',split:'👥 وزّع على فرق',teams:'عدد الفرق',track:'✅ متابعة المشاركة',team:'الفريق',copy:'📋 نسخ',copied:'✅ تم النسخ',saved2:'✅ تم الحفظ',reset0:'تصفير المشاركات',need:'اكتب الأسماء أولًا',
  deck:'اسم المجموعة (مثال: حروف الهجاء)',cardsH:'اكتب كل بطاقة في سطر: الوجه الأمامي | الوجه الخلفي',flip:'اضغط على البطاقة لقلبها',prev:'▶ السابقة',next:'التالية ◀',shuf:'🔀 خلط',edit:'✏️ تعديل',study:'عرض',of:'من',empty:'أضف بطاقة أولًا (سطر: أمامي | خلفي)',
  nph:'اكتب ملاحظاتك هنا. تُحفظ تلقائيًا على جهازك.',vis:'👁️ ظاهرة على الشاشة',hide:'🙈 إخفاء الملاحظات',pop:'🪟 نافذة لوحدها',popok:'اتفتحت في نافذة لوحدها',popblock:'النافذة الجديدة اتقفلت. افتحيها من جديد ووافقي على النوافذ المنبثقة.',honest:'لو شاركتِ نافذة التطبيق بس في زوم، النافذة اللي لوحدها مش هتظهر للطلاب. لو شاركتِ الشاشة كلها، أي حاجة على الشاشة بتظهر — ساعتها اضغطي «إخفاء الملاحظات» فورًا.',
  newc:'🔄 حصة جديدة',newdone:'تم تجهيز حصة جديدة',min1:'باقي دقيقة واحدة',up:'انتهى الوقت',ok:'تمام',s:'ثانية'}
- :{lists:'Student lists',cards:'Flashcards',notes:'My notes',lockT:'Subscribers only',lockB:'This tool is part of Sanad for subscribers. Subscribe once and every tool unlocks on your device.',lockGo:'Subscribe to Sanad',lockNo:'Close',back:'◀ All tools',close:'Close',nm:'List name',names:'Type names, one per line',save:'💾 Save list',del:'Delete',load:'Open',saved:'Saved lists',none:'No saved lists yet.',toWheel:'🎡 Send to wheel',split:'👥 Split into teams',teams:'Teams',track:'✅ Participation',team:'Team',copy:'📋 Copy',copied:'✅ Copied',saved2:'✅ Saved',reset0:'Reset counts',need:'Type names first',deck:'Deck name',cardsH:'One card per line: front | back',flip:'Tap the card to flip',prev:'◀ Prev',next:'Next ▶',shuf:'🔀 Shuffle',edit:'✏️ Edit',study:'Study',of:'of',empty:'Add a card first (front | back)',nph:'Write your notes here. Saved on this device.',vis:'👁️ Showing on screen',hide:'🙈 Hide notes',pop:'🪟 Own window',popok:'Opened in its own window',popblock:'The new window was blocked. Try again and allow pop-ups.',honest:'If you share only the app window in Zoom, the separate window is not shown to students. If you share the whole screen, everything on screen is visible - tap Hide notes right away.',newc:'🔄 New class',newdone:'New class ready',min1:'One minute left',up:'Time is up',ok:'OK',s:'s'};
+ :{lists:'Student lists',cards:'Flashcards',notes:'My notes',lockT:'Subscribers only',lockB:'This tool is part of Sanad for subscribers. Subscribe once and every tool unlocks on your device.',lockGo:'Subscribe to Sanad',lockNo:'Close',back:'◀ All tools',close:'Close',share:'In Zoom, share only the main Sanad window. Never share the notes window and never share your whole screen.',nm:'List name',names:'Type names, one per line',save:'💾 Save list',del:'Delete',load:'Open',saved:'Saved lists',none:'No saved lists yet.',toWheel:'🎡 Send to wheel',split:'👥 Split into teams',teams:'Teams',track:'✅ Participation',team:'Team',copy:'📋 Copy',copied:'✅ Copied',saved2:'✅ Saved',reset0:'Reset counts',need:'Type names first',deck:'Deck name',cardsH:'One card per line: front | back',flip:'Tap the card to flip',prev:'◀ Prev',next:'Next ▶',shuf:'🔀 Shuffle',edit:'✏️ Edit',study:'Study',of:'of',empty:'Add a card first (front | back)',nph:'Write your notes here. Saved on this device.',vis:'👁️ Showing on screen',hide:'🙈 Hide notes',pop:'🪟 Own window',popok:'Opened in its own window',popblock:'The new window was blocked. Try again and allow pop-ups.',honest:'If you share only the app window in Zoom, the separate window is not shown to students. If you share the whole screen, everything on screen is visible - tap Hide notes right away.',newc:'🔄 New class',newdone:'New class ready',min1:'One minute left',up:'Time is up',ok:'OK',s:'s'};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function H(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -82,42 +82,42 @@ function openCards(){shell('\u{1F0CF}',X.cards,function(b){
   if(!ta.value&&!Object.keys(D).length){ta.value='أ | ألف\nب | باء\nت | تاء'}
 })}
 
-/* ---- 3) private notes ---- */
-var np=null,nw=null;
-function closeNotes(){if(np){np.remove();np=null}var f=$('.sn-nf');if(f)f.style.display=''}
-function popNotes(){
-  try{if(nw&&!nw.closed){nw.focus();return true}}catch(e){}
-  var w=window.open('','sn_notes','width=420,height=620,menubar=no,toolbar=no,location=no,status=no');
-  if(!w||w.closed||typeof w.document==='undefined'){toast(X.popblock);return false}
+/* ---- 3) private notes: they only ever live in their own window ---- */
+var nw=null;
+function notesWin(){
+  try{if(nw&&!nw.closed&&nw.document&&nw.document.getElementById('t')){nw.focus();return nw}}catch(e){}
+  var w=null;
+  try{w=window.open('','sn_notes','width=420,height=620,menubar=no,toolbar=no,location=no,status=no')}catch(e){}
+  if(!w||w.closed||typeof w.document==='undefined'){toast(X.popblock);return null}
+  try{var d=w.document;d.open();d.write('<!doctype html><html dir="rtl"><meta charset="utf-8"><title>'+X.notes+'</title><body style="margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:#fffdf5"></body></html>');d.close()}catch(e){}
+  return w;
+}
+function fillNotes(w){
+  if(!w||w.closed)return;
   var d=w.document;
-  d.open();d.write('<!doctype html><html dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+X.notes+'</title><body style="margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:#fffdf5;display:flex;flex-direction:column;height:100vh"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:#14553f;color:#fff"><b style="font-size:15px">\u{1F4DD} '+X.notes+'</b><button id="h" style="border:0;border-radius:10px;padding:9px 12px;background:#b91c1c;color:#fff;font-weight:800;font-size:14px;cursor:pointer">'+X.hide+'</button></div><textarea id="t" dir="auto" style="box-sizing:border-box;width:100%;flex:1;border:0;padding:14px;font-size:20px;line-height:1.75;background:#fffdf5;outline:0;resize:none"></textarea></body></html>');
+  d.open();d.write('<!doctype html><html dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+X.notes+'</title><body style="margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:#fffdf5;display:flex;flex-direction:column;height:100vh"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:#14553f;color:#fff"><b style="font-size:15px">\u{1F4DD} '+X.notes+'</b><button id="h" style="border:0;border-radius:10px;padding:9px 12px;background:#b91c1c;color:#fff;font-weight:800;font-size:14px;cursor:pointer">'+X.hide+'</button></div><div style="padding:8px 12px;background:#fff8e6;color:#7a4b00;font-size:13px;font-weight:700;line-height:1.6;border-bottom:1px solid #f5c44e">'+X.share+'</div><textarea id="t" dir="auto" style="box-sizing:border-box;width:100%;flex:1;border:0;padding:14px;font-size:20px;line-height:1.75;background:#fffdf5;outline:0;resize:none"></textarea></body></html>');
   d.close();
   var t=d.getElementById('t');t.value=ld('sn.notes.v1','');
   t.oninput=function(){sv('sn.notes.v1',t.value)};
   d.getElementById('h').onclick=function(){sv('sn.notes.v1',t.value);try{w.close()}catch(e){}};
   w.addEventListener('storage',function(e){if(e.key==='sn.notes.v1'&&d.activeElement!==t)t.value=ld('sn.notes.v1','')});
   var tmr=setInterval(function(){if(w.closed){clearInterval(tmr);if(nw===w)nw=null;return}if(d.activeElement!==t){var v=ld('sn.notes.v1','');if(t.value!==v)t.value=v}},800);
-  nw=w;setTimeout(function(){t.focus()},150);return true;
+  nw=w;setTimeout(function(){t.focus()},150);
 }
-function notesPanel(){
-  if(np){closeNotes();return}
-  var p=H('div','sn-notes');p.dir=AR?'rtl':'ltr';
-  var h=H('div','sn-nh');
-  h.appendChild(H('span','sn-nbadge',X.vis));
-  var x=H('button','sn-b sn-hidebig',X.hide);x.type='button';x.onclick=closeNotes;h.appendChild(x);
-  var ta=H('textarea','sn-ta');ta.placeholder=X.nph;ta.value=ld('sn.notes.v1','');ta.rows=8;ta.setAttribute('aria-label',X.notes);
-  ta.oninput=function(){sv('sn.notes.v1',ta.value)};
-  var po=H('button','sn-b sn-main',X.pop);po.type='button';
-  po.onclick=function(){if(popNotes()){closeNotes();toast(X.popok)}};
-  p.appendChild(h);p.appendChild(ta);p.appendChild(po);p.appendChild(H('p','sn-honest',X.honest));
-  document.body.appendChild(p);np=p;
-  var f=$('.sn-nf');if(f)f.style.display='none';
-  setTimeout(function(){ta.focus()},50);
+function notesTap(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  var w=notesWin();
+  if(!w)return false;
+  sanadUnlocked().then(function(ok){
+    if(!ok){try{w.close()}catch(e){};if(!showPaywall())lockPanel();return}
+    if(w.__snReady){try{w.focus()}catch(e){};return}
+    fillNotes(w);try{w.__snReady=1}catch(e){}toast(X.popok);
+  });
+  return false;
 }
 function notesFab(){
   var f=$('.sn-nf');
-  if(np){if(f)f.style.display='none';return}
-  if(!f){f=H('button','sn-nf','\u{1F4DD}');f.type='button';f.title=X.notes;f.setAttribute('aria-label',X.notes);f.onclick=gated(notesPanel);document.body.appendChild(f)}
+  if(!f){f=H('button','sn-nf','\u{1F4DD}');f.type='button';f.title=X.notes;f.setAttribute('aria-label',X.notes);f.onclick=notesTap;document.body.appendChild(f)}
   f.style.display=document.body.classList.contains('sn-focus')?'none':'';
 }
 
@@ -219,7 +219,7 @@ function tileByName(nm){return $$('.tt-home .tt-tile').filter(function(t){return
 function backBtn(){var b=$('.tt-full:not([hidden]) .tt-back');if(b)b.click()}
 function step(fn,ms){return new Promise(function(r){try{fn()}catch(e){}setTimeout(r,ms||300)})}
 function newClass(){
-  if(ncBusy)return;ncBusy=true;closeNotes();
+  if(ncBusy)return;ncBusy=true;
   var jobs=[];
   function tool(nm,btns){
     jobs.push(function(){backBtn();return 300});
@@ -242,7 +242,7 @@ function home(){
   var h=$('.tt-home');if(!h){return}
   if(!h.querySelector('.sn-xt')){
     function tile(ic,nm,fn){var t=H('button','tt-tile sn-xt');t.type='button';var a=H('span','tt-tile-ic',ic);a.setAttribute('aria-hidden','true');t.appendChild(a);t.appendChild(H('span','tt-tile-n',nm));t.onclick=fn;h.appendChild(t)}
-    tile('\u{1F465}',X.lists,gated(openLists));tile('\u{1F0CF}',X.cards,gated(openCards));tile('\u{1F4DD}',X.notes,gated(notesPanel));
+    tile('\u{1F465}',X.lists,gated(openLists));tile('\u{1F0CF}',X.cards,gated(openCards));tile('\u{1F4DD}',X.notes,notesTap);
   }
   var app=h.parentNode;
   if(app&&!app.querySelector('.sn-newc')){var b=H('button','sn-newc',X.newc);b.type='button';b.onclick=newClass;var anchor=$('.tt-row',app)||$('.tt-modes',app);if(anchor&&anchor.parentNode===app)app.insertBefore(b,anchor.nextSibling);else app.insertBefore(b,h)}
